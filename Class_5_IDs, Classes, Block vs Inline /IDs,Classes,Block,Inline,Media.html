@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <style>
+
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* ID Selector */
+        #event-title {
+            background-color: red;
+        }
+
+        /* Class Selector */
+        .bg-green {
+            background-color: green;
+        }
+
+        /* Styling span using ID */
+        #imp {
+            color: red;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- ========================================
+         1. SEMANTIC TAGS
+    ========================================= -->
+
+    <header>
+        <h1>My Website</h1>
+    </header>
+
+    <nav>
+        <a href="#section1">Section 1</a>
+    </nav>
+
+    <main>
+
+        <section id="section1">
+            <h2>Section 1</h2>
+            <p>This is Section 1.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Footer Content</p>
+    </footer>
+
+
+    <!-- ========================================
+         2. ID AND LINKAGE
+    ========================================= -->
+
+    <!-- Link to an ID -->
+    <a href="#section1">Go to Section 1</a>
+
+    <!-- Target Element -->
+    <section id="section1">
+        <h2>Section 1</h2>
+    </section>
+
+
+    <!-- ========================================
+         3. CLASSES AND IDs
+    ========================================= -->
+
+    <!-- ID: should be unique -->
+    <h2 id="event-title">Event Name</h2>
+
+    <!-- Class: can be reused -->
+    <h2 class="bg-green">Schedule</h2>
+
+    <h2 class="bg-green">About Us</h2>
+
+
+    <!-- ========================================
+         4. BLOCK ELEMENTS
+    ========================================= -->
+
+    <h1>Heading 1</h1>
+
+    <h1>Heading 2</h1>
+
+    <p>Sentence 1</p>
+
+    <p>Sentence 2</p>
+
+
+    <!-- ========================================
+         5. INLINE ELEMENTS
+    ========================================= -->
+
+    <a href="">Link 1</a>
+
+    <a href="">Link 2</a>
+
+    <span>Span 1</span>
+
+    <span>Span 2</span>
+
+
+    <!-- Span with ID -->
+
+    <p>
+        Hello this is an
+        <span id="imp">important</span>
+        quote
+    </p>
+
+
+    <!-- ========================================
+         6. VIDEO
+    ========================================= -->
+
+    <video
+        src="./video.mp4"
+        height="300"
+        controls
+        muted
+        poster="./images.jpeg">
+
+    </video>
+
+
+    <!-- ========================================
+         7. AUDIO
+    ========================================= -->
+
+    <audio
+        src="./Lukrembo - Jay.mp3"
+        controls
+        loop>
+
+    </audio>
+
+</body>
+</html>

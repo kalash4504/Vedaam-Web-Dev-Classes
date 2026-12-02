@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CSS Selectors</title>
+    <style>
+        /* Element Selector */
+        p {
+            color: blue;
+        }
+
+        /* Class Selector */
+        .box {
+            background-color: yellow;
+        }
+
+        /* ID Selector */
+        #heading {
+            color: red;
+        }
+
+        /* Universal Selector */
+        * {
+            box-sizing: border-box;
+        }
+
+        /* Descendant Selector */
+        div p {
+            font-size: 20px;
+        }
+
+        /* Child Selector */
+        div > p {
+            font-weight: bold;
+        }
+
+        /* Adjacent Sibling Selector */
+        h2 + p {
+            color: green;
+        }
+
+        /* General Sibling Selector */
+        h2 ~ p {
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <h1 id="heading">CSS Selectors</h1>
+
+    <p>Normal paragraph</p>
+
+    <div class="box">
+        <p>Paragraph inside div</p>
+        <section>
+            <p>Nested paragraph</p>
+        </section>
+    </div>
+
+    <h2>Sibling Selector</h2>
+    <p>First sibling paragraph</p>
+    <p>Second sibling paragraph</p>
+</body>
+</html>

@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS-5 - DOM Basics</title>
+</head>
+
+<body>
+
+    <h1>JavaScript DOM Practice</h1>
+
+    <!-- Task 1 -->
+    <h2>OrderList</h2>
+
+    <ul>
+        <li>Task-1</li>
+        <li>Task-2</li>
+    </ul>
+
+    <hr>
+
+    <!-- Task 2 -->
+    <p id="greeting">Hello!</p>
+
+    <p id="bye">Hello again</p>
+
+    <p class="info">Line 1</p>
+
+    <p class="note">Note 1</p>
+
+    <p class="note">Note 2</p>
+
+
+    <script>
+
+        // =====================================
+        // JS-5: DOCUMENT OBJECT & DOM BASICS
+        // =====================================
+
+
+        // 1. RECAP - OBJECTS
+
+        let student = {
+            name: "Aarav",
+            age: 20,
+            course: "B.Tech CSE",
+            subjects: ["DSA", "Web Dev", "Math"],
+            isEnrolled: true
+        };
+
+        console.log(student.name);
+        console.log(student["name"]);
+
+        let k = "course";
+
+        console.log(student[k]);
+        console.log(student.subjects[1]);
+
+
+        // ADD / UPDATE / DELETE
+
+        student.graduationYear = 2026;
+
+        student.age = 25;
+
+        delete student.name;
+
+        console.log(student);
+
+
+        // 2. THE DOCUMENT OBJECT
+
+        console.log(document);
+
+
+        // 3. FINDING ELEMENTS
+        // querySelector()
+
+        let ulElem = document.querySelector("ul");
+
+        let h2Elem = document.querySelector("h2");
+
+        let byeP = document.querySelector("#bye");
+
+        let infoP = document.querySelector(".info");
+
+
+        // 4. TEXTCONTENT - READ TEXT
+
+        console.log(byeP.textContent);
+
+
+        // 5. TEXTCONTENT - CHANGE TEXT
+
+        h2Elem.textContent = "Shopping Cart";
+
+
+        // 6. STYLE - CHANGE CSS INLINE
+
+        ulElem.style.border = "5px solid red";
+
+        infoP.style.backgroundColor = "lightblue";
+
+
+        // 7. CSS STYLE PROPERTIES
+
+        infoP.style.color = "blue";
+
+        infoP.style.fontSize = "20px";
+
+
+        // 8. CHAINED EXAMPLE
+
+        let li = document.querySelector("li");
+
+        li.textContent = "Task-1 (done)";
+
+        li.style.color = "green";
+
+        li.style.border = "1px solid green";
+
+
+        // =====================================
+        // 9. PRACTICE TASK 1
+        // =====================================
+
+        // Find UL and add red border
+
+        let ulTask = document.querySelector("ul");
+
+        ulTask.style.border = "5px solid red";
+
+
+        // Find H2 and change text
+
+        let heading = document.querySelector("h2");
+
+        heading.textContent = "Shopping Cart";
+
+
+        // =====================================
+        // 10. PRACTICE TASK 2
+        // =====================================
+
+        // 1. Print text of #bye
+
+        let byeElement = document.querySelector("#bye");
+
+        console.log(byeElement.textContent);
+
+
+        // 2. Change #greeting
+
+        let greetIngP = document.querySelector("#greeting");
+
+        greetIngP.textContent = "Bye again";
+
+
+        // 3. Change background of .info
+
+        let information = document.querySelector(".info");
+
+        information.style.backgroundColor = "lightblue";
+
+
+        // =====================================
+        // END OF JS-5
+        // =====================================
+
+    </script>
+
+</body>
+
+</html>

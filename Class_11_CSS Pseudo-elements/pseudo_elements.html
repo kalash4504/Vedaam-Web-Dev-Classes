@@ -1,0 +1,425 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Complete CSS Notes</title>
+
+    <style>
+        /* GENERAL STYLING */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #f5f5f5;
+        }
+
+        section {
+            background: white;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        h2 {
+            color: darkblue;
+        }
+
+        /* ==========================
+           1. CSS SELECTORS
+        ========================== */
+
+        /* Element Selector */
+        .selectors p {
+            color: blue;
+        }
+
+        /* Class Selector */
+        .highlight {
+            background-color: yellow;
+        }
+
+        /* ID Selector */
+        #special {
+            color: red;
+        }
+
+        /* Descendant Selector */
+        .parent p {
+            font-weight: bold;
+        }
+
+        /* Child Selector */
+        .parent > p {
+            background: lightgreen;
+        }
+
+        /* Adjacent Sibling Selector */
+        .selectors h3 + p {
+            color: purple;
+        }
+
+        /* General Sibling Selector */
+        .selectors h3 ~ p {
+            font-style: italic;
+        }
+
+        /* ==========================
+           2. CSS UNITS
+        ========================== */
+
+        .px-unit {
+            width: 200px;
+            padding: 10px;
+            background: lightblue;
+        }
+
+        .percent-unit {
+            width: 50%;
+            padding: 10px;
+            background: lightgreen;
+        }
+
+        .em-unit {
+            font-size: 2em;
+        }
+
+        .rem-unit {
+            font-size: 2rem;
+        }
+
+        .vw-unit {
+            width: 30vw;
+            max-width: 100%;
+            background: orange;
+            padding: 10px;
+        }
+
+        .vh-unit {
+            height: 10vh;
+            background: pink;
+        }
+
+        /* ==========================
+           3. PSEUDO CLASSES
+        ========================== */
+
+        .pseudo-button {
+            padding: 12px;
+            background: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .pseudo-button:hover {
+            background: green;
+        }
+
+        .pseudo-button:active {
+            background: red;
+        }
+
+        .pseudo-input:focus {
+            background: lightyellow;
+        }
+
+        .pseudo-list li:first-child {
+            color: red;
+        }
+
+        .pseudo-list li:last-child {
+            color: blue;
+        }
+
+        .pseudo-list li:nth-child(2) {
+            background: yellow;
+        }
+
+        .pseudo-check:checked {
+            accent-color: green;
+        }
+
+        /* ==========================
+           4. PSEUDO ELEMENTS
+        ========================== */
+
+        .pseudo-element-title::before {
+            content: "★ ";
+            color: red;
+        }
+
+        .pseudo-element-title::after {
+            content: " ★";
+            color: blue;
+        }
+
+        .first-letter::first-letter {
+            font-size: 35px;
+            color: red;
+        }
+
+        .first-line::first-line {
+            color: green;
+            font-weight: bold;
+        }
+
+        .selection-text::selection {
+            background: yellow;
+            color: red;
+        }
+
+        /* ==========================
+           5. CSS BOX MODEL
+        ========================== */
+
+        .box-model {
+            box-sizing: content-box;
+            width: 200px;
+            padding: 20px;
+            border: 5px solid green;
+            margin: 30px;
+            background: lightblue;
+        }
+
+        /* ==========================
+           6. CSS BOX SIZING
+        ========================== */
+
+        .box {
+            width: 200px;
+            padding: 20px;
+            border: 5px solid black;
+            margin-bottom: 15px;
+        }
+
+        .content-box {
+            box-sizing: content-box;
+            background: lightgreen;
+        }
+
+        .border-box {
+            box-sizing: border-box;
+            background: lightblue;
+        }
+
+        /* ==========================
+           7. CSS POSITIONING
+        ========================== */
+
+        .static-box {
+            position: static;
+            background: lightgray;
+            padding: 10px;
+        }
+
+        .relative-box {
+            position: relative;
+            left: 20px;
+            background: lightblue;
+            padding: 10px;
+        }
+
+        .position-parent {
+            position: relative;
+            height: 140px;
+            background: lightgreen;
+            margin-top: 20px;
+        }
+
+        .absolute-box {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: yellow;
+            padding: 10px;
+        }
+
+        .fixed-box {
+            position: fixed;
+            bottom: 10px;
+            right: 10px;
+            background: orange;
+            padding: 10px;
+            z-index: 10;
+        }
+
+        .sticky-box {
+            position: sticky;
+            top: 0;
+            background: pink;
+            padding: 10px;
+            z-index: 5;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Complete CSS Notes</h1>
+
+    <!-- 1. SELECTORS -->
+    <section class="selectors">
+        <h2>1. CSS Selectors</h2>
+
+        <p>Element Selector Example</p>
+
+        <p class="highlight">
+            Class Selector Example
+        </p>
+
+        <p id="special">
+            ID Selector Example
+        </p>
+
+        <div class="parent">
+            <p>Direct Child Paragraph</p>
+
+            <div>
+                <p>Descendant Paragraph</p>
+            </div>
+        </div>
+
+        <h3>Sibling Heading</h3>
+        <p>First Sibling</p>
+        <p>Second Sibling</p>
+    </section>
+
+    <!-- 2. CSS UNITS -->
+    <section>
+        <h2>2. CSS Units</h2>
+
+        <div class="px-unit">200px Width</div>
+        <br>
+
+        <div class="percent-unit">50% Width</div>
+
+        <p class="em-unit">2em Font Size</p>
+
+        <p class="rem-unit">2rem Font Size</p>
+
+        <div class="vw-unit">30vw Width</div>
+        <br>
+
+        <div class="vh-unit">10vh Height</div>
+    </section>
+
+    <!-- 3. PSEUDO CLASSES -->
+    <section>
+        <h2>3. CSS Pseudo Classes</h2>
+
+        <button class="pseudo-button">
+            Hover Over Me
+        </button>
+
+        <br><br>
+
+        <input class="pseudo-input"
+               type="text"
+               placeholder="Click here">
+
+        <ul class="pseudo-list">
+            <li>First Item</li>
+            <li>Second Item</li>
+            <li>Third Item</li>
+        </ul>
+
+        <label>
+            <input class="pseudo-check"
+                   type="checkbox">
+            Accept Terms
+        </label>
+    </section>
+
+    <!-- 4. PSEUDO ELEMENTS -->
+    <section>
+        <h2>4. CSS Pseudo Elements</h2>
+
+        <h3 class="pseudo-element-title">
+            Welcome to CSS
+        </h3>
+
+        <p class="first-letter">
+            CSS is used to design webpages.
+        </p>
+
+        <p class="first-line">
+            This is an example of first-line
+            pseudo element. Resize the browser
+            to see how the first line changes.
+        </p>
+
+        <p class="selection-text">
+            Select this text to see the effect.
+        </p>
+    </section>
+
+    <!-- 5. BOX MODEL -->
+    <section>
+        <h2>5. CSS Box Model</h2>
+
+        <div class="box-model">
+            Content + Padding + Border + Margin
+        </div>
+    </section>
+
+    <!-- 6. BOX SIZING -->
+    <section>
+        <h2>6. CSS Box Sizing</h2>
+
+        <div class="box content-box">
+            Content Box
+        </div>
+
+        <div class="box border-box">
+            Border Box
+        </div>
+    </section>
+
+    <!-- 7. CSS POSITIONING -->
+    <section>
+        <h2>7. CSS Positioning</h2>
+
+        <div class="static-box">
+            Static Position
+        </div>
+
+        <br>
+
+        <div class="relative-box">
+            Relative Position
+        </div>
+
+        <div class="position-parent">
+            Parent Element
+
+            <div class="absolute-box">
+                Absolute Position
+            </div>
+        </div>
+
+        <div class="sticky-box">
+            Sticky Position
+        </div>
+
+        <p>
+            Scroll the page to test sticky
+            and fixed positioning.
+        </p>
+
+        <div style="height: 500px;">
+            Scroll Down
+        </div>
+
+        <div class="fixed-box">
+            Fixed Position
+        </div>
+    </section>
+
+</body>
+</html>

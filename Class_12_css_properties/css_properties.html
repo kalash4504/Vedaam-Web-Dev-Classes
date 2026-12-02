@@ -1,0 +1,332 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Class 12 CSS Notes</title>
+
+    <style>
+
+        /* ============================
+           1. CSS VARIABLES
+        ============================ */
+
+        :root {
+            --primary: #3498db;
+            --primary-dark: #2980b9;
+            --text: #222;
+            --spacing: 15px;
+            --radius: 8px;
+            --fonts: Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--fonts);
+            color: var(--text);
+            margin: 20px;
+            background: #f5f5f5;
+        }
+
+        section {
+            background: white;
+            margin-bottom: 25px;
+            padding: 20px;
+            border-radius: var(--radius);
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        h2 {
+            color: var(--primary-dark);
+        }
+
+        /* COMMON BOX STYLING */
+
+        .box {
+            width: 100px;
+            height: 100px;
+            border: 2px dashed black;
+            margin-bottom: 10px;
+            padding: 10px;
+        }
+
+        .box-1 {
+            background: lightblue;
+        }
+
+        .box-2 {
+            background: lightcoral;
+        }
+
+        .box-3 {
+            background: lightgreen;
+        }
+
+        .box-4 {
+            background: lightsalmon;
+        }
+
+        /* ============================
+           2. NORMAL FLOW
+        ============================ */
+
+        .normal-parent {
+            background: #d5b3ef;
+            padding: 10px;
+        }
+
+        /* ============================
+           3. RELATIVE POSITION
+        ============================ */
+
+        .relative-box {
+            position: relative;
+            left: 40px;
+            top: 10px;
+            background: lightcoral;
+        }
+
+        /* ============================
+           4. ABSOLUTE POSITION
+        ============================ */
+
+        .absolute-parent {
+            position: relative;
+            height: 250px;
+            background: #d5b3ef;
+            padding: 10px;
+        }
+
+        .absolute-box {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: yellow;
+        }
+
+        /* ============================
+           5. FIXED POSITION
+        ============================ */
+
+        .fixed-nav {
+            position: fixed;
+            bottom: 10px;
+            right: 10px;
+
+            background: black;
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            z-index: 100;
+        }
+
+        /* ============================
+           6. STICKY POSITION
+        ============================ */
+
+        .sticky-parent {
+            height: 550px;
+            background: #e5d5f3;
+            padding: 10px;
+        }
+
+        .sticky-box {
+            position: sticky;
+            top: 10px;
+
+            background: lightcoral;
+            padding: 15px;
+            z-index: 5;
+        }
+
+        /* ============================
+           7. CSS VARIABLE EXAMPLE
+        ============================ */
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            padding: var(--spacing);
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .card {
+            border: 2px solid var(--primary);
+            border-radius: var(--radius);
+            padding: var(--spacing);
+            margin-top: var(--spacing);
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <h1>CLASS 12 CSS NOTES</h1>
+
+    <!-- =========================
+         1. NORMAL FLOW
+    ========================= -->
+
+    <section>
+        <h2>1. Normal Flow</h2>
+
+        <p>
+            Elements are displayed in
+            their default order.
+        </p>
+
+        <div class="normal-parent">
+
+            <div class="box box-1">Box 1</div>
+
+            <div class="box box-2">Box 2</div>
+
+            <div class="box box-3">Box 3</div>
+
+            <div class="box box-4">Box 4</div>
+
+        </div>
+    </section>
+
+    <!-- =========================
+         2. RELATIVE POSITION
+    ========================= -->
+
+    <section>
+        <h2>2. Relative Position</h2>
+
+        <p>
+            Relative moves an element
+            from its original position.
+        </p>
+
+        <div class="box box-1">Box 1</div>
+
+        <div class="box relative-box">
+            Box 2
+        </div>
+
+        <div class="box box-3">Box 3</div>
+
+    </section>
+
+    <!-- =========================
+         3. ABSOLUTE POSITION
+    ========================= -->
+
+    <section>
+        <h2>3. Absolute Position</h2>
+
+        <p>
+            Absolute is positioned relative
+            to its nearest positioned parent.
+        </p>
+
+        <div class="absolute-parent">
+
+            <div class="box box-1">Box 1</div>
+
+            <div class="box absolute-box">
+                Absolute
+            </div>
+
+            <div class="box box-3">Box 3</div>
+
+        </div>
+    </section>
+
+    <!-- =========================
+         4. FIXED POSITION
+    ========================= -->
+
+    <section>
+        <h2>4. Fixed Position</h2>
+
+        <p>
+            The black navigation box
+            remains fixed at the bottom-right
+            while scrolling.
+        </p>
+
+        <div class="fixed-nav">
+            Home | About | Signup
+        </div>
+
+    </section>
+
+    <!-- =========================
+         5. STICKY POSITION
+    ========================= -->
+
+    <section>
+        <h2>5. Sticky Position</h2>
+
+        <div class="sticky-parent">
+
+            <div class="sticky-box">
+                I am Sticky!
+            </div>
+
+            <p>Scroll to see sticky behavior.</p>
+
+            <p>Sticky follows normal flow.</p>
+
+            <p>
+                It sticks when it reaches
+                10px from the top.
+            </p>
+
+            <p>
+                It stops sticking when
+                its container ends.
+            </p>
+
+        </div>
+    </section>
+
+    <!-- =========================
+         6. CSS VARIABLES
+    ========================= -->
+
+    <section>
+        <h2>6. CSS Variables</h2>
+
+        <p>
+            Variables store reusable
+            CSS values.
+        </p>
+
+        <button class="btn">
+            Click Me
+        </button>
+
+        <div class="card">
+
+            <h3>Card Title</h3>
+
+            <p>
+                This card uses the same
+                CSS variables as the button.
+            </p>
+
+        </div>
+    </section>
+
+</body>
+</html>

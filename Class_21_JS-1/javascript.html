@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Lecture 21</title>
+</head>
+
+<body>
+
+    <h1>JavaScript Practice - Lecture 21</h1>
+    <h2>Open Browser Console to See Output (F12)</h2>
+
+    <script>
+
+        // =====================================
+        // 1. INTRODUCTION TO JAVASCRIPT
+        // =====================================
+
+        console.log("Hello From JavaScript");
+
+
+        // =====================================
+        // 2. VARIABLES (LET AND CONST)
+        // =====================================
+
+        let name = "Kalash";
+        let age = 19;
+        let marks = 85.5;
+        let isStudent = true;
+
+        console.log("Name:", name);
+        console.log("Age:", age);
+        console.log("Marks:", marks);
+        console.log("Student:", isStudent);
+
+
+        // Variables are dynamically typed
+
+        let a = 10;
+        console.log(a);
+
+        a = "Now a string";
+        console.log(a);
+
+        a = true;
+        console.log(a);
+
+
+        // Constant
+
+        const PI = 3.14;
+        console.log("PI:", PI);
+
+
+        // =====================================
+        // 3. CONDITIONALS (IF ELSE)
+        // =====================================
+
+        let number = 11;
+
+        if (number % 2 === 0) {
+            console.log(number, "Number is Even");
+        } else {
+            console.log(number, "Number is Odd");
+        }
+
+
+        // IF ELSE IF
+
+        let marks1 = 85;
+
+        if (marks1 >= 90) {
+            console.log("Grade A");
+        } else if (marks1 >= 75) {
+            console.log("Grade B");
+        } else if (marks1 >= 50) {
+            console.log("Grade C");
+        } else {
+            console.log("Fail");
+        }
+
+
+        // =====================================
+        // 4. FOR LOOP
+        // =====================================
+
+        console.log("Printing 1 to 10");
+
+        for (let i = 1; i <= 10; i++) {
+            console.log("Number is", i);
+        }
+
+
+        // =====================================
+        // 5. WHILE LOOP
+        // =====================================
+
+        console.log("Printing 10 to 1");
+
+        let i = 10;
+
+        while (i > 0) {
+            console.log("Number is", i);
+            i--;
+        }
+
+
+        // =====================================
+        // 6. DO WHILE LOOP
+        // =====================================
+
+        console.log("Do While Loop");
+
+        let j = 1;
+
+        do {
+            console.log(j);
+            j++;
+        } while (j <= 5);
+
+
+        // =====================================
+        // 7. ARRAYS
+        // =====================================
+
+        let arr = [1, 2, 3, 4, 5];
+
+        let words = ["I", "am", "learning", "JavaScript"];
+
+        console.log("Numbers Array:", arr);
+        console.log("Words Array:", words);
+
+
+        // =====================================
+        // 8. ACCESSING ARRAY ELEMENTS
+        // =====================================
+
+        console.log("First Element:", arr[0]);
+        console.log("Third Element:", arr[2]);
+        console.log("Array Length:", arr.length);
+
+
+        // =====================================
+        // 9. LOOPING THROUGH AN ARRAY
+        // =====================================
+
+        for (let k = 0; k < arr.length; k++) {
+            console.log("Index:", k, "Value:", arr[k]);
+        }
+
+
+        // =====================================
+        // 10. PUSH() - ADD ELEMENT AT END
+        // =====================================
+
+        arr.push(10);
+
+        console.log("After Push:", arr);
+        console.log("Length:", arr.length);
+
+
+        // =====================================
+        // 11. POP() - REMOVE ELEMENT FROM END
+        // =====================================
+
+        arr.pop();
+
+        console.log("After Pop:", arr);
+        console.log("Length:", arr.length);
+
+
+        // =====================================
+        // 12. UNSHIFT() - ADD ELEMENT AT START
+        // =====================================
+
+        arr.unshift(0);
+
+        console.log("After Unshift:", arr);
+
+
+        // =====================================
+        // 13. SHIFT() - REMOVE ELEMENT FROM START
+        // =====================================
+
+        arr.shift();
+
+        console.log("After Shift:", arr);
+
+
+        // =====================================
+        // 14. SWITCH STATEMENT
+        // =====================================
+
+        let day = 2;
+
+        switch (day) {
+
+            case 1:
+                console.log("Monday");
+                break;
+
+            case 2:
+                console.log("Tuesday");
+                break;
+
+            case 3:
+                console.log("Wednesday");
+                break;
+
+            default:
+                console.log("Invalid Day");
+        }
+
+
+        // =====================================
+        // END OF LECTURE 21
+        // =====================================
+
+        console.log("JavaScript Practice Completed!");
+
+    </script>
+
+</body>
+</html>

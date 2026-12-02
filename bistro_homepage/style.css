@@ -1,0 +1,98 @@
+/* Bistro homepage recreation - CSS */
+:root {
+  --brand-green: #00c85b;
+  --deep-green: #004628;
+  --text: #191919;
+  --muted: #555;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--text); background: #fff; }
+a { text-decoration: none; }
+img { display: block; max-width: 100%; }
+.container { width: min(1090px, calc(100% - 36px)); margin: 0 auto; }
+
+/* Sticky header */
+.site-header { position: sticky; top: 0; z-index: 10; background: var(--brand-green); }
+.nav-container { height: 67px; max-width: 1380px; padding: 0 16px; margin: auto; display: flex; align-items: center; justify-content: space-between; }
+.brand img { width: 106px; height: 55px; object-fit: contain; mix-blend-mode: multiply; }
+.nav-cta { display: inline-block; border-radius: 10px; background: #1d1d1d; color: white; padding: 13px 16px; font-weight: 700; font-size: 14px; }
+.nav-cta:hover { background: #353535; }
+
+/* Hero image + content */
+.hero { min-height: 495px; position: relative; overflow: hidden; color: white; background: linear-gradient(100deg, #004b2c 0%, #005631 60%, #003d25 100%); }
+.hero-visual { position: absolute; inset: 0 0 0 auto; width: 56%; background-image: url('images/hero-food.jpg'); background-size: cover; background-position: center top; }
+.hero-visual::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, #00532f 0%, rgba(0,83,47,.67) 13%, transparent 44%); }
+.hero-content { position: relative; z-index: 1; padding-top: 22px; padding-bottom: 80px; }
+.hero h1 { font-size: clamp(44px, 4.5vw, 67px); line-height: .98; letter-spacing: 1px; font-weight: 900; margin: 0 0 18px; }
+.hero p { font-size: clamp(18px, 1.7vw, 24px); font-weight: 400; line-height: 1.38; margin: 0 0 30px; max-width: 420px; }
+.hero-button { display: inline-block; background: white; color: #00a849; padding: 15px 26px; border-radius: 13px; font-size: 16px; font-weight: 800; }
+.hero-button:hover { background: #eafff2; }
+
+/* Menu section */
+.menu-section { padding-bottom: 82px; }
+.menu-heading { position: relative; z-index: 2; width: min(575px, calc(100% - 30px)); min-height: 108px; margin: -90px auto 45px; padding: 18px 12px 8px; text-align: center; background: #fff; border-radius: 42px 42px 0 0; }
+.menu-heading h2 { font-size: 30px; margin: 0 0 9px; }
+.menu-heading p { color: var(--muted); font-size: 15px; margin: 0; }
+.food-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 36px; row-gap: 36px; }
+.food-grid img { width: 100%; aspect-ratio: 188 / 131; object-fit: cover; border-radius: 10px; }
+
+/* Features */
+.feature { min-height: 465px; display: grid; grid-template-columns: 1fr 1fr; align-items: center; column-gap: 50px; padding-top: 28px; padding-bottom: 28px; }
+.feature-copy h2 { font-size: clamp(31px, 3.4vw, 47px); line-height: 1.1; margin: 0 0 25px; font-weight: 800; }
+.feature-copy ul { list-style: none; padding: 0; margin: 0; }
+.feature-copy li { position: relative; padding-left: 26px; margin-bottom: 20px; font-size: clamp(17px, 1.6vw, 23px); color: #4c4c4c; line-height: 1.5; }
+.feature-copy li::before { content: '✦'; position: absolute; left: 0; top: 1px; color: #555; font-size: 18px; }
+.feature-media { display: flex; justify-content: center; align-items: center; }
+.feature-media img { width: min(100%, 460px); height: 400px; object-fit: contain; }
+
+/* Footer */
+.footer { border-top: 1px solid #e8e8e8; padding: 46px 0 26px; }
+.footer-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
+.footer-grid h3 { font-size: 17px; margin: 0 0 25px; }
+.footer-grid a:not(.store-badge), .footer-grid span:not(.store-icon) { color: #777; font-size: 15px; }
+.footer-grid > div > a:not(.store-badge), .footer-grid > div > span { display: block; margin: 0 0 14px; }
+.footer-grid a:hover { color: #222; }
+.social-links { display: grid; grid-template-columns: repeat(2, 36px); gap: 12px; }
+.social-links span { width: 34px; height: 34px; border-radius: 50%; color: #fff !important; background: #aaa; display: grid; place-items: center; font-size: 17px !important; font-weight: 700; }
+.store-badge { display: flex; gap: 8px; align-items: center; background: #1c3542; color: white; border-radius: 6px; width: 160px; padding: 7px 10px; margin-bottom: 15px; font-weight: 700; font-size: 18px; }
+.store-badge span { color: white !important; }
+.store-icon { font-size: 25px; }
+.store-badge small { display: block; font-size: 9px; font-weight: 400; }
+.footer-bottom { margin-top: 36px; padding-top: 18px; border-top: 1px solid #e5e5e5; }
+.footer-bottom p { font-size: 12px; line-height: 1.6; color: #999; }
+
+/* Mobile */
+@media (max-width: 850px) {
+  .hero { min-height: 485px; }
+  .hero-content { padding-top: 55px; }
+  .hero-visual { width: 70%; opacity: .7; }
+  .hero-visual::before { background: linear-gradient(to right, #004b2c 0%, rgba(0,75,44,.65) 50%, rgba(0,75,44,.3) 100%); }
+  .hero h1 { font-size: clamp(38px, 7vw, 60px); }
+  .food-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .feature { grid-template-columns: 1fr 1fr; gap: 14px; min-height: 390px; }
+  .feature-media img { height: 330px; }
+  .footer-grid { grid-template-columns: repeat(2, 1fr); row-gap: 25px; }
+}
+@media (max-width: 580px) {
+  .nav-container { height: 62px; }
+  .brand img { width: 100px; }
+  .hero { min-height: 490px; }
+  .hero-content { padding-top: 55px; }
+  .hero-visual { width: 100%; opacity: .38; }
+  .hero-visual::before { background: linear-gradient(to right, rgba(0,65,35,.96), rgba(0,65,35,.5)); }
+  .hero h1 { font-size: clamp(39px, 9vw, 55px); }
+  .hero p { font-size: 18px; }
+  .desktop-break { display: none; }
+  .menu-heading { margin-top: -65px; margin-bottom: 23px; min-height: 86px; padding-top: 13px; border-radius: 28px 28px 0 0; }
+  .menu-heading h2 { font-size: 23px; }
+  .menu-heading p { font-size: 12px; }
+  .food-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .menu-section { padding-bottom: 25px; }
+  .feature { grid-template-columns: 1fr; padding-top: 55px; padding-bottom: 25px; gap: 10px; }
+  .feature-copy h2 { font-size: 32px; }
+  .feature-copy li { font-size: 17px; margin-bottom: 14px; }
+  .feature-media img { height: 300px; }
+  .footer-grid { gap: 24px 12px; }
+  .footer-grid h3 { font-size: 15px; }
+}

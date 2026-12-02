@@ -1,0 +1,350 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Class 13 CSS Notes</title>
+
+    <style>
+        /* GENERAL STYLING */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            margin: 20px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        h2 {
+            color: darkblue;
+        }
+
+        section {
+            background: white;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+        }
+
+        /* =========================
+           1. Z-INDEX
+        ========================= */
+
+        .z-parent {
+            position: relative;
+            height: 230px;
+            background: #e5d5f3;
+            padding: 15px;
+        }
+
+        .z-box {
+            position: absolute;
+            width: 140px;
+            height: 100px;
+            padding: 15px;
+            border: 2px solid black;
+        }
+
+        .z-box1 {
+            background: lightblue;
+            top: 20px;
+            left: 20px;
+            z-index: 1;
+        }
+
+        .z-box2 {
+            background: lightcoral;
+            top: 65px;
+            left: 70px;
+            z-index: 2;
+        }
+
+        .z-box3 {
+            background: lightgreen;
+            top: 110px;
+            left: 120px;
+            z-index: 3;
+        }
+
+        /* =========================
+           2. CSS OVERFLOW
+        ========================= */
+
+        .overflow-box {
+            width: 200px;
+            height: 100px;
+            padding: 10px;
+            border: 3px solid red;
+            margin: 20px 0;
+        }
+
+        .overflow-visible {
+            overflow: visible;
+            margin-bottom: 90px;
+        }
+
+        .overflow-hidden {
+            overflow: hidden;
+        }
+
+        .overflow-scroll {
+            overflow: scroll;
+        }
+
+        .overflow-auto {
+            overflow: auto;
+        }
+
+        /* =========================
+           3. CSS DISPLAY
+        ========================= */
+
+        .block {
+            display: block;
+            width: 180px;
+            height: 60px;
+            padding: 10px;
+            margin: 10px;
+            background: lightblue;
+        }
+
+        .inline {
+            display: inline;
+            background: lightgreen;
+            padding: 10px;
+        }
+
+        .inline-block {
+            display: inline-block;
+            width: 140px;
+            height: 70px;
+            padding: 10px;
+            margin: 10px;
+            background: violet;
+        }
+
+        .display-none {
+            display: none;
+        }
+
+        /* =========================
+           4. CSS INHERITANCE
+        ========================= */
+
+        .grandparent {
+            color: red;
+            font-family: Georgia, serif;
+        }
+
+        .parent {
+            color: blue;
+        }
+
+        .child {
+            color: green;
+        }
+
+        /* =========================
+           5. CSS SPECIFICITY
+        ========================= */
+
+        /* Element Selector */
+        .specificity-demo p {
+            color: red;
+        }
+
+        /* Class Selector */
+        .specificity-demo .text {
+            color: green;
+        }
+
+        /* ID Selector */
+        #unique {
+            color: blue;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <h1>CLASS 13 - CSS NOTES</h1>
+
+    <!-- =========================
+         1. Z-INDEX
+    ========================= -->
+
+    <section>
+        <h2>1. CSS Z-Index</h2>
+
+        <p>
+            Higher z-index appears in front.
+        </p>
+
+        <div class="z-parent">
+
+            <div class="z-box z-box1">
+                Box 1
+                <br>z-index: 1
+            </div>
+
+            <div class="z-box z-box2">
+                Box 2
+                <br>z-index: 2
+            </div>
+
+            <div class="z-box z-box3">
+                Box 3
+                <br>z-index: 3
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =========================
+         2. OVERFLOW
+    ========================= -->
+
+    <section>
+        <h2>2. CSS Overflow</h2>
+
+        <h3>Overflow Visible</h3>
+
+        <div class="overflow-box overflow-visible">
+            This is extra content.
+            This content is bigger than
+            the box and will come outside
+            the box because overflow is
+            visible by default.
+        </div>
+
+        <h3>Overflow Hidden</h3>
+
+        <div class="overflow-box overflow-hidden">
+            This is extra content.
+            This content is bigger than
+            the box. The extra content
+            will be hidden.
+        </div>
+
+        <h3>Overflow Scroll</h3>
+
+        <div class="overflow-box overflow-scroll">
+            This is extra content.
+            This content is bigger than
+            the box. Scroll inside
+            the box to read the content.
+        </div>
+
+        <h3>Overflow Auto</h3>
+
+        <div class="overflow-box overflow-auto">
+            This is extra content.
+            This content is bigger than
+            the box. Scrollbars will
+            appear when needed.
+        </div>
+    </section>
+
+    <!-- =========================
+         3. DISPLAY
+    ========================= -->
+
+    <section>
+        <h2>3. CSS Display</h2>
+
+        <h3>Display Block</h3>
+
+        <div class="block">Block 1</div>
+        <div class="block">Block 2</div>
+
+        <h3>Display Inline</h3>
+
+        <span class="inline">Inline 1</span>
+        <span class="inline">Inline 2</span>
+
+        <h3>Display Inline-Block</h3>
+
+        <div class="inline-block">
+            Inline Block 1
+        </div>
+
+        <div class="inline-block">
+            Inline Block 2
+        </div>
+
+        <h3>Display None</h3>
+
+        <p class="display-none">
+            This text is hidden.
+        </p>
+
+        <p>
+            The previous paragraph
+            is not displayed.
+        </p>
+    </section>
+
+    <!-- =========================
+         4. INHERITANCE
+    ========================= -->
+
+    <section>
+        <h2>4. CSS Inheritance</h2>
+
+        <div class="grandparent">
+            Grandparent Text - Red
+
+            <div class="parent">
+                Parent Text - Blue
+
+                <div class="child">
+                    Child Text - Green
+                </div>
+
+                <p>
+                    This paragraph
+                    inherits blue.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================
+         5. SPECIFICITY
+    ========================= -->
+
+    <section class="specificity-demo">
+        <h2>5. CSS Specificity</h2>
+
+        <p>
+            Element Selector - Red
+        </p>
+
+        <p class="text">
+            Class Selector - Green
+        </p>
+
+        <p class="text" id="unique">
+            ID Selector - Blue
+        </p>
+
+        <p class="text"
+           id="inline-example"
+           style="color: purple;">
+            Inline Style - Purple
+        </p>
+
+    </section>
+
+</body>
+</html>

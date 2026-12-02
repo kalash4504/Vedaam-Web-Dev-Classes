@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pseudo Classes</title>
+    <style>
+        button {
+            padding: 12px;
+            background: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* Hover */
+        button:hover {
+            background: green;
+        }
+
+        /* Active */
+        button:active {
+            background: red;
+        }
+
+        /* Focus */
+        input:focus {
+            background: lightyellow;
+        }
+
+        /* First Child */
+        li:first-child {
+            color: red;
+        }
+
+        /* Last Child */
+        li:last-child {
+            color: blue;
+        }
+
+        /* Second Child */
+        li:nth-child(2) {
+            background: yellow;
+        }
+
+        /* Checked */
+        input[type="checkbox"]:checked {
+            accent-color: green;
+        }
+    </style>
+</head>
+<body>
+    <h1>CSS Pseudo Classes</h1>
+
+    <button>Hover Over Me</button>
+
+    <br><br>
+
+    <input type="text"
+           placeholder="Click here">
+
+    <ul>
+        <li>First Item</li>
+        <li>Second Item</li>
+        <li>Third Item</li>
+    </ul>
+
+    <input type="checkbox">
+    Accept Terms
+</body>
+</html>

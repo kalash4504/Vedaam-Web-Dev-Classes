@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JS-6 DOM & Events</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+            background-color: #f4f4f4;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 95%;
+            padding: 10px;
+            margin: 8px 0;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .quiz-card {
+            background: lightblue;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 8px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>JavaScript DOM Practice</h1>
+
+        <!-- HTML TO DOM TREE -->
+
+        <h3>Understanding DOM</h3>
+
+        <p id="demo">
+            This is a DOM paragraph.
+        </p>
+
+
+        <!-- QUIZ FORM -->
+
+        <h2>Create Your Quiz</h2>
+
+        <input
+            type="text"
+            id="question"
+            placeholder="Enter your question"
+        >
+
+        <input
+            type="text"
+            id="option1"
+            placeholder="Enter option 1"
+        >
+
+        <input
+            type="text"
+            id="option2"
+            placeholder="Enter option 2"
+        >
+
+        <input
+            type="text"
+            id="option3"
+            placeholder="Enter option 3"
+        >
+
+        <button id="submitBtn">
+            Create Quiz
+        </button>
+
+
+        <!-- NEW QUIZ WILL APPEAR HERE -->
+
+        <div id="quizContainer"></div>
+
+    </div>
+
+
+    <script>
+
+        // =====================================
+        // JS-6: VISUALIZING THE DOM & EVENT PATTERN
+        // =====================================
+
+
+        // 1. FROM HTML TO DOM TREE
+
+        console.log(document);
+
+
+        // 2. QUERYSELECTOR - FIND A NODE
+
+        let bodyElem = document.querySelector("body");
+
+        console.log(bodyElem);
+
+
+        // 3. CREATEELEMENT - CREATE A NEW NODE
+
+        let playDiv = document.createElement("div");
+
+
+        // 4. TEXTCONTENT - MODIFY NODE CONTENT
+
+        playDiv.textContent = "play play play";
+
+
+        // 5. APPENDCHILD - ATTACH NODE TO TREE
+
+        bodyElem.appendChild(playDiv);
+
+
+        // =====================================
+        // 6. FINDING HTML ELEMENTS
+        // =====================================
+
+        let questionInput =
+            document.querySelector("#question");
+
+        let option1Input =
+            document.querySelector("#option1");
+
+        let option2Input =
+            document.querySelector("#option2");
+
+        let option3Input =
+            document.querySelector("#option3");
+
+        let submitBtn =
+            document.querySelector("#submitBtn");
+
+        let quizContainer =
+            document.querySelector("#quizContainer");
+
+
+        // =====================================
+        // 7. EVENT LISTENER PATTERN
+        // =====================================
+
+        // ELEMENT -> EVENT -> FUNCTION
+
+        submitBtn.addEventListener("click", function () {
+
+            // 1. READ INPUTS
+
+            let question = questionInput.value;
+
+            let option1 = option1Input.value;
+
+            let option2 = option2Input.value;
+
+            let option3 = option3Input.value;
+
+
+            // CHECK EMPTY INPUT
+
+            if (
+                question === "" ||
+                option1 === "" ||
+                option2 === "" ||
+                option3 === ""
+            ) {
+                alert("Please fill all fields");
+                return;
+            }
+
+
+            // 2. CREATE NEW NODES
+
+            let quizCard =
+                document.createElement("div");
+
+            let heading =
+                document.createElement("h3");
+
+            let optionOne =
+                document.createElement("p");
+
+            let optionTwo =
+                document.createElement("p");
+
+            let optionThree =
+                document.createElement("p");
+
+
+            // 3. ADD CONTENT USING TEXTCONTENT
+
+            heading.textContent = question;
+
+            optionOne.textContent = "1. " + option1;
+
+            optionTwo.textContent = "2. " + option2;
+
+            optionThree.textContent = "3. " + option3;
+
+
+            // 4. ATTACH NODES USING APPENDCHILD
+
+            quizCard.appendChild(heading);
+
+            quizCard.appendChild(optionOne);
+
+            quizCard.appendChild(optionTwo);
+
+            quizCard.appendChild(optionThree);
+
+
+            // 5. ADD CSS CLASS
+
+            quizCard.className = "quiz-card";
+
+
+            // 6. ATTACH QUIZ CARD TO PAGE
+
+            quizContainer.appendChild(quizCard);
+
+
+            // 7. CLEAR INPUT FIELDS
+
+            questionInput.value = "";
+
+            option1Input.value = "";
+
+            option2Input.value = "";
+
+            option3Input.value = "";
+
+        });
+
+
+        // =====================================
+        // END OF JS-6
+        // =====================================
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            height: 500px;
+            width: 500px;
+            background-color: rgb(14, 112, 210);
+            animation: rotate 10s linear infinite;
+        }
+
+        .box {
+            height: 100px;
+            width: 100px;
+            background-color: rgb(197, 30, 30);
+            animation: box-mover 5s ease-in-out infinite alternate;
+        }
+
+        @keyframes rotate {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes box-mover {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+
+            20% {
+                transform: translateX(400px) rotate(72deg);
+            }
+
+            50% {
+                transform: translate(400px, 400px) rotate(180deg);
+                border-radius: 50%;
+            }
+
+            75% {
+                transform: translate(400px, 400px) rotate(270deg);
+            }
+
+            100% {
+                background-color: red;
+                transform: translateY(400px) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+
+    <div class="container">
+        <div class="box"></div>
+    </div>
+
+
+    
+</body>
+</html>
